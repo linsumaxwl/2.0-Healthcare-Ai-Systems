@@ -2,7 +2,7 @@
 # FAIR4ML vocabulary version this card targets. The schema is WIP; pin it.
 _fair4mlVersion: "0.1.0"
 _fair4mlVocabulary: https://w3id.org/fair4ml/0.1.0
-identifier: https://github.com/evelyyyyynnnnn/2.0-Healthcare-Ai-Systems/tree/main/2-icu-early-warning
+identifier: https://github.com/linsumaxwl/2.0-Healthcare-Ai-Systems/tree/main/2-icu-early-warning
 name: ICU Early-Warning Logistic Model (hypotension, 4-hour horizon)
 version: 1.0.0
 keywords:
@@ -34,7 +34,7 @@ dateModified: 2026-09-06
 citation: >
   Du, Wenke (2026). Healthcare AI Systems (Version 1.0.0) [Computer software].
   Zenodo. https://doi.org/10.5281/zenodo.24094763
-codeRepository: https://github.com/evelyyyyynnnnn/2.0-Healthcare-Ai-Systems/tree/main/2-icu-early-warning
+codeRepository: https://github.com/linsumaxwl/2.0-Healthcare-Ai-Systems/tree/main/2-icu-early-warning
 referencePublication: # none; the software release is the citable artefact
 developmentLibrary: scikit-learn
 usageInstructions: >
@@ -71,7 +71,7 @@ GPURequirements: # none
 hasCO2eEmissions: # not measured for this run
 distribution:
   - encodingFormat: application/json
-    contentUrl: https://github.com/evelyyyyynnnnn/2.0-Healthcare-Ai-Systems/blob/main/2-icu-early-warning/results/latest-real.json
+    contentUrl: https://github.com/linsumaxwl/2.0-Healthcare-Ai-Systems/blob/main/2-icu-early-warning/results/latest-real.json
     contentSize: null
     quantizationBits:
     quantizationMethod:

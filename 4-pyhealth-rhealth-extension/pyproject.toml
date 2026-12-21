@@ -28,7 +28,7 @@ dev = ["pytest>=7.0", "scikit-learn>=1.3"]
 icuflow = "icuflow.cli:main"
 
 [project.urls]
-Source = "https://github.com/evelyyyyynnnnn/2.0-Healthcare-Ai-Systems"
+Source = "https://github.com/linsumaxwl/2.0-Healthcare-Ai-Systems"
 
 [tool.setuptools.packages.find]
 include = ["icuflow*"]
