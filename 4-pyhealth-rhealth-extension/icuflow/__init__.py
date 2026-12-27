@@ -20,7 +20,7 @@ from .alarms import (alarm_stats, threshold_at_sensitivity,
                      compare_at_matched_sensitivity)
 from .tasks import horizon_label, sliding_windows
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "GroupSplit", "group_kfold", "split_by_subject", "assert_no_subject_leak",

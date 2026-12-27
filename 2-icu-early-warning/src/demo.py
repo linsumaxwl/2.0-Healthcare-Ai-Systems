@@ -23,6 +23,8 @@ TARGET_SENS = 0.80
 def evaluate_event(patients, event: str, horizon_h: float = 4.0) -> dict:
     X, y, groups, _ = build(patients, event=event, horizon_h=horizon_h)
     tr, te = split_by_patient(groups, test_frac=0.3, seed=3)
+    if set(groups[tr]) & set(groups[te]):
+        raise RuntimeError("a patient is on both sides of the train/test split")
     Xtr, ytr, Xte, yte = X[tr], y[tr], X[te], y[te]
 
     # Baseline: the single vital a ward alarm would watch for this event.
@@ -168,12 +170,11 @@ def main_real() -> int:
         return 2
     c, pv = r["cohort"], r["provenance"]
     print(f"source: {r['data_source']}")
-    print(f"built {pv['n_patients_built']} patients from "
-          f"{pv['n_stays_in_file']} ICU stays "
+    print(f"built {pv['n_stays_built']} ICU stays from {pv['n_patients_built']} "
+          f"patients, out of {pv['n_stays_in_file']} stays in the file "
           f"(skipped {pv['skipped']['too_short']} too short, "
           f"{pv['skipped']['no_vitals']} without usable vitals)")
-    print(f"grid {pv['grid_step_hours']} h, last value carried forward at most "
-          f"{pv['carry_forward_limit_hours']} h")
+    print(f"grid {pv['grid_step_hours']} h; {pv['gap_rule']}")
     for k, v in pv["event_definitions"].items():
         print(f"  {k}: {v}")
     print(f"\ncohort: {c['n_patients']} patients, {c['n_observations']:,} "
@@ -196,6 +197,9 @@ def main_real() -> int:
                   f"{m['brier']:>9.4f}{m['ece']:>8.4f}")
     print("\n" + r["sample_size_caveat"])
     print("wrote results/latest-real.json")
+    from .site import build_site
+    build_site(r)
+    print("website/ rebuilt from this run")
     return 0
 
 

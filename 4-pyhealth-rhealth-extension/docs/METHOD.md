@@ -16,7 +16,7 @@ the gap.
 
 ## Method
 
-`icuflow` 0.1.0 exports 14 functions and a CLI with the subcommands
+`icuflow` 0.1.1 exports 14 functions and a CLI with the subcommands
 `check-split`, `score`. Three guards run on every call and each fired on this run:
 
 | Guard | Fired |
@@ -30,26 +30,24 @@ varies only the split: random by row, then grouped by subject.
 
 ## What the run found
 
-| Split | AUROC |
-|---|---|
-| Row-level (wrong) | **0.9058** |
-| Subject-grouped (right) | **0.4989** |
-| Absolute inflation | 0.4070 |
-| Relative inflation | **81.57%** |
+| Split | Mean AUROC, 20 splits | Range | Seed 0 |
+|---|---|---|---|
+| Row-level (wrong) | **0.911** | 0.866 to 0.950 | 0.8659 |
+| Subject-grouped (right) | **0.521** | 0.427 to 0.587 | 0.5292 |
 
-A model that looks strong at 0.906 is at
-0.499 once the same patient can no longer appear on
-both sides of the split — indistinguishable from chance. The model had learned
-to recognise patients, not risk.
+The row split scored higher in 20 of 20. The splits reuse the same patients, so the
+range is not a confidence interval.
 
-Cohort: 97 subjects, 134 stays, 37
-readmissions, 22,512 rows, positive rate 0.02838.
+A model that looks strong at 0.911 is at 0.521 once the same patient can no
+longer appear on both sides of the split, which is close to chance. Most of what the
+model had learned was to recognise patients, not risk.
+
+Cohort: 97 subjects, 134 stays, 22,510 rows, positive rate 0.02839.
 
 ## Limitations
 
-- **about 100 ICU stays. The direction of the leakage effect is meaningful; its magnitude, from a cohort this small, is not a population estimate.**
-- **Not on PyPI.** `published` is `false`. No download
-  statistics exist and none are claimed.
+- **97 patients. The direction of the leakage effect is meaningful; its magnitude, from a cohort this small, is not a population estimate.**
+- **Adoption.** The package is on PyPI; no download or user count is claimed.
 - **One task, one cohort.** The direction of the effect is the result; the
   magnitude is specific to this cohort.
 
@@ -57,7 +55,8 @@ readmissions, 22,512 rows, positive rate 0.02838.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 29 tests
+python -m pytest tests/ -q     # 30 tests
 python -m data.fetch           # needs the sources in docs/DATA.md
+python -m src.seed_sweep       # 20 splits -> results/seed-sweep.json
 python -m src.demo --real      # the measured run -> results/latest-real.json
 ```

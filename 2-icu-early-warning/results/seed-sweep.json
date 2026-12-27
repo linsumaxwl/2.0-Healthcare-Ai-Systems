@@ -1,0 +1,1251 @@
+{
+  "generated_at": "2026-12-27T16:44:22+00:00",
+  "is_synthetic": false,
+  "data_source": "PhysioNet MIMIC-IV clinical database demo (open access)",
+  "n_patients": 97,
+  "n_stays": 134,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "target_sensitivity": 0.8,
+  "note": "The splits reuse the same patients, so the range shows how much the split matters. It is not a confidence interval.",
+  "events": {
+    "hypotension": {
+      "summary": {
+        "single-threshold alarm": {
+          "auroc": {
+            "mean": 0.7242,
+            "min": 0.6878,
+            "max": 0.7499
+          },
+          "ece": {
+            "mean": 0.4588,
+            "min": 0.4206,
+            "max": 0.5214
+          },
+          "sensitivity": {
+            "mean": 0.8096,
+            "min": 0.7996,
+            "max": 0.8201
+          }
+        },
+        "logistic": {
+          "auroc": {
+            "mean": 0.7752,
+            "min": 0.7277,
+            "max": 0.8023
+          },
+          "ece": {
+            "mean": 0.0331,
+            "min": 0.0159,
+            "max": 0.0667
+          },
+          "sensitivity": {
+            "mean": 0.7998,
+            "min": 0.7996,
+            "max": 0.8001
+          },
+          "false_alert_reduction_pct": {
+            "mean": 23.4935,
+            "min": 14.68,
+            "max": 34.24
+          },
+          "splits_with_fewer_false_alerts": 20
+        },
+        "gradient boosting + isotonic": {
+          "auroc": {
+            "mean": 0.7611,
+            "min": 0.7159,
+            "max": 0.7899
+          },
+          "ece": {
+            "mean": 0.0466,
+            "min": 0.0221,
+            "max": 0.0719
+          },
+          "sensitivity": {
+            "mean": 0.8013,
+            "min": 0.7997,
+            "max": 0.8077
+          },
+          "false_alert_reduction_pct": {
+            "mean": 17.6785,
+            "min": -0.64,
+            "max": 29.46
+          },
+          "splits_with_fewer_false_alerts": 19
+        }
+      },
+      "splits": [
+        {
+          "seed": 0,
+          "n_test_rows": 5308,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7499,
+              "ece": 0.47703,
+              "sensitivity": 0.7997,
+              "false_alerts": 1734
+            },
+            "logistic": {
+              "auroc": 0.8023,
+              "ece": 0.01983,
+              "sensitivity": 0.7997,
+              "false_alerts": 1335,
+              "false_alert_reduction_pct": 23.01
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7868,
+              "ece": 0.06457,
+              "sensitivity": 0.8077,
+              "false_alerts": 1509,
+              "false_alert_reduction_pct": 12.98
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "n_test_rows": 6649,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7105,
+              "ece": 0.43975,
+              "sensitivity": 0.8033,
+              "false_alerts": 2555
+            },
+            "logistic": {
+              "auroc": 0.7855,
+              "ece": 0.02819,
+              "sensitivity": 0.7999,
+              "false_alerts": 1865,
+              "false_alert_reduction_pct": 27.01
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7652,
+              "ece": 0.0462,
+              "sensitivity": 0.801,
+              "false_alerts": 2040,
+              "false_alert_reduction_pct": 20.16
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "n_test_rows": 6325,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.746,
+              "ece": 0.47041,
+              "sensitivity": 0.8126,
+              "false_alerts": 2200
+            },
+            "logistic": {
+              "auroc": 0.801,
+              "ece": 0.02509,
+              "sensitivity": 0.8001,
+              "false_alerts": 1566,
+              "false_alert_reduction_pct": 28.82
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7899,
+              "ece": 0.05821,
+              "sensitivity": 0.8007,
+              "false_alerts": 1749,
+              "false_alert_reduction_pct": 20.5
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "n_test_rows": 6069,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7229,
+              "ece": 0.45055,
+              "sensitivity": 0.8062,
+              "false_alerts": 2303
+            },
+            "logistic": {
+              "auroc": 0.7727,
+              "ece": 0.03388,
+              "sensitivity": 0.7997,
+              "false_alerts": 1654,
+              "false_alert_reduction_pct": 28.18
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.766,
+              "ece": 0.03305,
+              "sensitivity": 0.8004,
+              "false_alerts": 1717,
+              "false_alert_reduction_pct": 25.45
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "n_test_rows": 6299,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7004,
+              "ece": 0.46508,
+              "sensitivity": 0.8126,
+              "false_alerts": 2448
+            },
+            "logistic": {
+              "auroc": 0.7612,
+              "ece": 0.02259,
+              "sensitivity": 0.7999,
+              "false_alerts": 1953,
+              "false_alert_reduction_pct": 20.22
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7431,
+              "ece": 0.0531,
+              "sensitivity": 0.801,
+              "false_alerts": 2009,
+              "false_alert_reduction_pct": 17.93
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "n_test_rows": 4716,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7341,
+              "ece": 0.42595,
+              "sensitivity": 0.8128,
+              "false_alerts": 1837
+            },
+            "logistic": {
+              "auroc": 0.7994,
+              "ece": 0.02228,
+              "sensitivity": 0.8,
+              "false_alerts": 1208,
+              "false_alert_reduction_pct": 34.24
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7887,
+              "ece": 0.07189,
+              "sensitivity": 0.8009,
+              "false_alerts": 1335,
+              "false_alert_reduction_pct": 27.33
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "n_test_rows": 5658,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7389,
+              "ece": 0.45446,
+              "sensitivity": 0.8029,
+              "false_alerts": 1947
+            },
+            "logistic": {
+              "auroc": 0.7862,
+              "ece": 0.02794,
+              "sensitivity": 0.7997,
+              "false_alerts": 1473,
+              "false_alert_reduction_pct": 24.35
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7782,
+              "ece": 0.04737,
+              "sensitivity": 0.8029,
+              "false_alerts": 1611,
+              "false_alert_reduction_pct": 17.26
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "n_test_rows": 6697,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7115,
+              "ece": 0.43882,
+              "sensitivity": 0.8036,
+              "false_alerts": 2343
+            },
+            "logistic": {
+              "auroc": 0.7422,
+              "ece": 0.05915,
+              "sensitivity": 0.8,
+              "false_alerts": 1999,
+              "false_alert_reduction_pct": 14.68
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7159,
+              "ece": 0.03871,
+              "sensitivity": 0.8005,
+              "false_alerts": 2358,
+              "false_alert_reduction_pct": -0.64
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "n_test_rows": 5364,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6878,
+              "ece": 0.48035,
+              "sensitivity": 0.8073,
+              "false_alerts": 2540
+            },
+            "logistic": {
+              "auroc": 0.7277,
+              "ece": 0.05168,
+              "sensitivity": 0.7996,
+              "false_alerts": 2005,
+              "false_alert_reduction_pct": 21.06
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7322,
+              "ece": 0.05447,
+              "sensitivity": 0.8015,
+              "false_alerts": 1965,
+              "false_alert_reduction_pct": 22.64
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "n_test_rows": 5261,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7478,
+              "ece": 0.48534,
+              "sensitivity": 0.8154,
+              "false_alerts": 1935
+            },
+            "logistic": {
+              "auroc": 0.7914,
+              "ece": 0.01768,
+              "sensitivity": 0.7997,
+              "false_alerts": 1451,
+              "false_alert_reduction_pct": 25.01
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7707,
+              "ece": 0.03037,
+              "sensitivity": 0.7997,
+              "false_alerts": 1622,
+              "false_alert_reduction_pct": 16.18
+            }
+          }
+        },
+        {
+          "seed": 10,
+          "n_test_rows": 6983,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7438,
+              "ece": 0.46612,
+              "sensitivity": 0.8091,
+              "false_alerts": 2392
+            },
+            "logistic": {
+              "auroc": 0.7802,
+              "ece": 0.03044,
+              "sensitivity": 0.7998,
+              "false_alerts": 1842,
+              "false_alert_reduction_pct": 22.99
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7717,
+              "ece": 0.03062,
+              "sensitivity": 0.7998,
+              "false_alerts": 2059,
+              "false_alert_reduction_pct": 13.92
+            }
+          }
+        },
+        {
+          "seed": 11,
+          "n_test_rows": 5289,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7049,
+              "ece": 0.44453,
+              "sensitivity": 0.8124,
+              "false_alerts": 2061
+            },
+            "logistic": {
+              "auroc": 0.7565,
+              "ece": 0.02908,
+              "sensitivity": 0.7996,
+              "false_alerts": 1659,
+              "false_alert_reduction_pct": 19.51
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.745,
+              "ece": 0.05408,
+              "sensitivity": 0.8043,
+              "false_alerts": 1690,
+              "false_alert_reduction_pct": 18.0
+            }
+          }
+        },
+        {
+          "seed": 12,
+          "n_test_rows": 6930,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7324,
+              "ece": 0.46939,
+              "sensitivity": 0.8133,
+              "false_alerts": 2588
+            },
+            "logistic": {
+              "auroc": 0.7695,
+              "ece": 0.03561,
+              "sensitivity": 0.8001,
+              "false_alerts": 2052,
+              "false_alert_reduction_pct": 20.71
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7582,
+              "ece": 0.02211,
+              "sensitivity": 0.8012,
+              "false_alerts": 2196,
+              "false_alert_reduction_pct": 15.15
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "n_test_rows": 4697,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7095,
+              "ece": 0.49867,
+              "sensitivity": 0.7996,
+              "false_alerts": 2062
+            },
+            "logistic": {
+              "auroc": 0.7919,
+              "ece": 0.04225,
+              "sensitivity": 0.7996,
+              "false_alerts": 1529,
+              "false_alert_reduction_pct": 25.85
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7686,
+              "ece": 0.06415,
+              "sensitivity": 0.8026,
+              "false_alerts": 1528,
+              "false_alert_reduction_pct": 25.9
+            }
+          }
+        },
+        {
+          "seed": 14,
+          "n_test_rows": 7084,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6974,
+              "ece": 0.42368,
+              "sensitivity": 0.8136,
+              "false_alerts": 2843
+            },
+            "logistic": {
+              "auroc": 0.7321,
+              "ece": 0.04256,
+              "sensitivity": 0.8001,
+              "false_alerts": 2300,
+              "false_alert_reduction_pct": 19.1
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7224,
+              "ece": 0.03967,
+              "sensitivity": 0.8001,
+              "false_alerts": 2341,
+              "false_alert_reduction_pct": 17.66
+            }
+          }
+        },
+        {
+          "seed": 15,
+          "n_test_rows": 5501,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7195,
+              "ece": 0.42061,
+              "sensitivity": 0.8147,
+              "false_alerts": 1987
+            },
+            "logistic": {
+              "auroc": 0.7858,
+              "ece": 0.02305,
+              "sensitivity": 0.7997,
+              "false_alerts": 1430,
+              "false_alert_reduction_pct": 28.03
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7804,
+              "ece": 0.0416,
+              "sensitivity": 0.7997,
+              "false_alerts": 1519,
+              "false_alert_reduction_pct": 23.55
+            }
+          }
+        },
+        {
+          "seed": 16,
+          "n_test_rows": 5113,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7484,
+              "ece": 0.52139,
+              "sensitivity": 0.8123,
+              "false_alerts": 1928
+            },
+            "logistic": {
+              "auroc": 0.7951,
+              "ece": 0.03523,
+              "sensitivity": 0.7998,
+              "false_alerts": 1575,
+              "false_alert_reduction_pct": 18.31
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7721,
+              "ece": 0.04552,
+              "sensitivity": 0.7998,
+              "false_alerts": 1667,
+              "false_alert_reduction_pct": 13.54
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "n_test_rows": 5920,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7152,
+              "ece": 0.48705,
+              "sensitivity": 0.8201,
+              "false_alerts": 2583
+            },
+            "logistic": {
+              "auroc": 0.7806,
+              "ece": 0.01591,
+              "sensitivity": 0.8,
+              "false_alerts": 1819,
+              "false_alert_reduction_pct": 29.58
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7656,
+              "ece": 0.02559,
+              "sensitivity": 0.8035,
+              "false_alerts": 1822,
+              "false_alert_reduction_pct": 29.46
+            }
+          }
+        },
+        {
+          "seed": 18,
+          "n_test_rows": 5712,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7243,
+              "ece": 0.42114,
+              "sensitivity": 0.8089,
+              "false_alerts": 1865
+            },
+            "logistic": {
+              "auroc": 0.7772,
+              "ece": 0.03282,
+              "sensitivity": 0.7997,
+              "false_alerts": 1488,
+              "false_alert_reduction_pct": 20.21
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.766,
+              "ece": 0.04405,
+              "sensitivity": 0.7997,
+              "false_alerts": 1619,
+              "false_alert_reduction_pct": 13.19
+            }
+          }
+        },
+        {
+          "seed": 19,
+          "n_test_rows": 6037,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7394,
+              "ece": 0.43636,
+              "sensitivity": 0.8114,
+              "false_alerts": 2053
+            },
+            "logistic": {
+              "auroc": 0.7647,
+              "ece": 0.06667,
+              "sensitivity": 0.7999,
+              "false_alerts": 1663,
+              "false_alert_reduction_pct": 19.0
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.7359,
+              "ece": 0.06599,
+              "sensitivity": 0.7999,
+              "false_alerts": 1983,
+              "false_alert_reduction_pct": 3.41
+            }
+          }
+        }
+      ]
+    },
+    "hypoxemia": {
+      "summary": {
+        "single-threshold alarm": {
+          "auroc": {
+            "mean": 0.6285,
+            "min": 0.5563,
+            "max": 0.7164
+          },
+          "ece": {
+            "mean": 0.3121,
+            "min": 0.2678,
+            "max": 0.3641
+          },
+          "sensitivity": {
+            "mean": 0.8842,
+            "min": 0.7953,
+            "max": 1.0
+          }
+        },
+        "logistic": {
+          "auroc": {
+            "mean": 0.6488,
+            "min": 0.5563,
+            "max": 0.74
+          },
+          "ece": {
+            "mean": 0.0099,
+            "min": 0.003,
+            "max": 0.0252
+          },
+          "sensitivity": {
+            "mean": 0.7985,
+            "min": 0.7953,
+            "max": 0.8012
+          },
+          "false_alert_reduction_pct": {
+            "mean": 18.269,
+            "min": -33.57,
+            "max": 44.06
+          },
+          "splits_with_fewer_false_alerts": 18
+        },
+        "gradient boosting + isotonic": {
+          "auroc": {
+            "mean": 0.5667,
+            "min": 0.4374,
+            "max": 0.6786
+          },
+          "ece": {
+            "mean": 0.0069,
+            "min": 0.0007,
+            "max": 0.0183
+          },
+          "sensitivity": {
+            "mean": 0.8263,
+            "min": 0.7978,
+            "max": 0.9
+          },
+          "false_alert_reduction_pct": {
+            "mean": -1.318,
+            "min": -55.37,
+            "max": 35.39
+          },
+          "splits_with_fewer_false_alerts": 11
+        }
+      },
+      "splits": [
+        {
+          "seed": 0,
+          "n_test_rows": 6449,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5994,
+              "ece": 0.3404,
+              "sensitivity": 0.8829,
+              "false_alerts": 5289
+            },
+            "logistic": {
+              "auroc": 0.6395,
+              "ece": 0.00739,
+              "sensitivity": 0.8,
+              "false_alerts": 4054,
+              "false_alert_reduction_pct": 23.35
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5245,
+              "ece": 0.0073,
+              "sensitivity": 0.8,
+              "false_alerts": 5296,
+              "false_alert_reduction_pct": -0.13
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "n_test_rows": 8014,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5563,
+              "ece": 0.31858,
+              "sensitivity": 1.0,
+              "false_alerts": 7836
+            },
+            "logistic": {
+              "auroc": 0.5641,
+              "ece": 0.01149,
+              "sensitivity": 0.7978,
+              "false_alerts": 6650,
+              "false_alert_reduction_pct": 15.14
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5125,
+              "ece": 0.01089,
+              "sensitivity": 0.7978,
+              "false_alerts": 6946,
+              "false_alert_reduction_pct": 11.36
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "n_test_rows": 7722,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5978,
+              "ece": 0.35635,
+              "sensitivity": 0.8049,
+              "false_alerts": 6407
+            },
+            "logistic": {
+              "auroc": 0.6128,
+              "ece": 0.01245,
+              "sensitivity": 0.7988,
+              "false_alerts": 5504,
+              "false_alert_reduction_pct": 14.09
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5609,
+              "ece": 0.0111,
+              "sensitivity": 0.8476,
+              "false_alerts": 6171,
+              "false_alert_reduction_pct": 3.68
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "n_test_rows": 7152,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5776,
+              "ece": 0.34298,
+              "sensitivity": 1.0,
+              "false_alerts": 6982
+            },
+            "logistic": {
+              "auroc": 0.6455,
+              "ece": 0.00555,
+              "sensitivity": 0.8,
+              "false_alerts": 5264,
+              "false_alert_reduction_pct": 24.61
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5498,
+              "ece": 0.00426,
+              "sensitivity": 0.8118,
+              "false_alerts": 5645,
+              "false_alert_reduction_pct": 19.15
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "n_test_rows": 7544,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6804,
+              "ece": 0.27892,
+              "sensitivity": 0.8583,
+              "false_alerts": 5520
+            },
+            "logistic": {
+              "auroc": 0.74,
+              "ece": 0.01194,
+              "sensitivity": 0.7992,
+              "false_alerts": 3686,
+              "false_alert_reduction_pct": 33.22
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.6284,
+              "ece": 0.008,
+              "sensitivity": 0.8661,
+              "false_alerts": 5417,
+              "false_alert_reduction_pct": 1.87
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "n_test_rows": 5585,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5901,
+              "ece": 0.31003,
+              "sensitivity": 0.8199,
+              "false_alerts": 4419
+            },
+            "logistic": {
+              "auroc": 0.5854,
+              "ece": 0.01105,
+              "sensitivity": 0.8012,
+              "false_alerts": 3669,
+              "false_alert_reduction_pct": 16.97
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5283,
+              "ece": 0.0016,
+              "sensitivity": 0.8012,
+              "false_alerts": 4519,
+              "false_alert_reduction_pct": -2.26
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "n_test_rows": 6776,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.56,
+              "ece": 0.2683,
+              "sensitivity": 1.0,
+              "false_alerts": 6515
+            },
+            "logistic": {
+              "auroc": 0.6275,
+              "ece": 0.02519,
+              "sensitivity": 0.8008,
+              "false_alerts": 4558,
+              "false_alert_reduction_pct": 30.04
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5781,
+              "ece": 0.01828,
+              "sensitivity": 0.8008,
+              "false_alerts": 4843,
+              "false_alert_reduction_pct": 25.66
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "n_test_rows": 8106,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6781,
+              "ece": 0.27896,
+              "sensitivity": 0.8231,
+              "false_alerts": 5360
+            },
+            "logistic": {
+              "auroc": 0.627,
+              "ece": 0.01156,
+              "sensitivity": 0.8,
+              "false_alerts": 5081,
+              "false_alert_reduction_pct": 5.21
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.4374,
+              "ece": 0.00679,
+              "sensitivity": 0.8038,
+              "false_alerts": 6546,
+              "false_alert_reduction_pct": -22.13
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "n_test_rows": 6088,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6868,
+              "ece": 0.34323,
+              "sensitivity": 0.8136,
+              "false_alerts": 3640
+            },
+            "logistic": {
+              "auroc": 0.6113,
+              "ece": 0.0082,
+              "sensitivity": 0.7966,
+              "false_alerts": 4117,
+              "false_alert_reduction_pct": -13.1
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5313,
+              "ece": 0.0105,
+              "sensitivity": 0.8136,
+              "false_alerts": 4982,
+              "false_alert_reduction_pct": -36.87
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "n_test_rows": 6089,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5773,
+              "ece": 0.31455,
+              "sensitivity": 0.8148,
+              "false_alerts": 4843
+            },
+            "logistic": {
+              "auroc": 0.5986,
+              "ece": 0.00628,
+              "sensitivity": 0.7963,
+              "false_alerts": 4387,
+              "false_alert_reduction_pct": 9.42
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.6232,
+              "ece": 0.00151,
+              "sensitivity": 0.8333,
+              "false_alerts": 4260,
+              "false_alert_reduction_pct": 12.04
+            }
+          }
+        },
+        {
+          "seed": 10,
+          "n_test_rows": 8210,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7116,
+              "ece": 0.34426,
+              "sensitivity": 0.8269,
+              "false_alerts": 4829
+            },
+            "logistic": {
+              "auroc": 0.721,
+              "ece": 0.00434,
+              "sensitivity": 0.7981,
+              "false_alerts": 4231,
+              "false_alert_reduction_pct": 12.38
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5384,
+              "ece": 0.00494,
+              "sensitivity": 0.8365,
+              "false_alerts": 6396,
+              "false_alert_reduction_pct": -32.45
+            }
+          }
+        },
+        {
+          "seed": 11,
+          "n_test_rows": 6287,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.5663,
+              "ece": 0.29292,
+              "sensitivity": 1.0,
+              "false_alerts": 6120
+            },
+            "logistic": {
+              "auroc": 0.5563,
+              "ece": 0.00917,
+              "sensitivity": 0.7964,
+              "false_alerts": 4213,
+              "false_alert_reduction_pct": 31.16
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5697,
+              "ece": 0.00142,
+              "sensitivity": 0.8024,
+              "false_alerts": 4039,
+              "false_alert_reduction_pct": 34.0
+            }
+          }
+        },
+        {
+          "seed": 12,
+          "n_test_rows": 8253,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6417,
+              "ece": 0.29139,
+              "sensitivity": 0.8527,
+              "false_alerts": 6256
+            },
+            "logistic": {
+              "auroc": 0.6678,
+              "ece": 0.00477,
+              "sensitivity": 0.7991,
+              "false_alerts": 4673,
+              "false_alert_reduction_pct": 25.3
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5604,
+              "ece": 0.0007,
+              "sensitivity": 0.808,
+              "false_alerts": 5852,
+              "false_alert_reduction_pct": 6.46
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "n_test_rows": 5399,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7164,
+              "ece": 0.36406,
+              "sensitivity": 0.7953,
+              "false_alerts": 2541
+            },
+            "logistic": {
+              "auroc": 0.7158,
+              "ece": 0.00624,
+              "sensitivity": 0.7953,
+              "false_alerts": 3394,
+              "false_alert_reduction_pct": -33.57
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.6287,
+              "ece": 0.0046,
+              "sensitivity": 0.8425,
+              "false_alerts": 3948,
+              "false_alert_reduction_pct": -55.37
+            }
+          }
+        },
+        {
+          "seed": 14,
+          "n_test_rows": 8652,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6268,
+              "ece": 0.28335,
+              "sensitivity": 0.8352,
+              "false_alerts": 6615
+            },
+            "logistic": {
+              "auroc": 0.6622,
+              "ece": 0.00929,
+              "sensitivity": 0.7967,
+              "false_alerts": 5009,
+              "false_alert_reduction_pct": 24.28
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5606,
+              "ece": 0.0105,
+              "sensitivity": 0.8516,
+              "false_alerts": 6540,
+              "false_alert_reduction_pct": 1.13
+            }
+          }
+        },
+        {
+          "seed": 15,
+          "n_test_rows": 6781,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6243,
+              "ece": 0.30344,
+              "sensitivity": 1.0,
+              "false_alerts": 6641
+            },
+            "logistic": {
+              "auroc": 0.7182,
+              "ece": 0.01614,
+              "sensitivity": 0.8,
+              "false_alerts": 3715,
+              "false_alert_reduction_pct": 44.06
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5964,
+              "ece": 0.0111,
+              "sensitivity": 0.9,
+              "false_alerts": 6275,
+              "false_alert_reduction_pct": 5.51
+            }
+          }
+        },
+        {
+          "seed": 16,
+          "n_test_rows": 5916,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6338,
+              "ece": 0.2914,
+              "sensitivity": 0.858,
+              "false_alerts": 4072
+            },
+            "logistic": {
+              "auroc": 0.6579,
+              "ece": 0.00711,
+              "sensitivity": 0.8011,
+              "false_alerts": 2970,
+              "false_alert_reduction_pct": 27.06
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5762,
+              "ece": 0.00279,
+              "sensitivity": 0.8523,
+              "false_alerts": 4390,
+              "false_alert_reduction_pct": -7.81
+            }
+          }
+        },
+        {
+          "seed": 17,
+          "n_test_rows": 6972,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.7056,
+              "ece": 0.33454,
+              "sensitivity": 0.8413,
+              "false_alerts": 4442
+            },
+            "logistic": {
+              "auroc": 0.7126,
+              "ece": 0.00762,
+              "sensitivity": 0.7981,
+              "false_alerts": 3492,
+              "false_alert_reduction_pct": 21.39
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.6029,
+              "ece": 0.004,
+              "sensitivity": 0.8077,
+              "false_alerts": 5422,
+              "false_alert_reduction_pct": -22.06
+            }
+          }
+        },
+        {
+          "seed": 18,
+          "n_test_rows": 7099,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6196,
+              "ece": 0.26783,
+              "sensitivity": 1.0,
+              "false_alerts": 6917
+            },
+            "logistic": {
+              "auroc": 0.679,
+              "ece": 0.00296,
+              "sensitivity": 0.7967,
+              "false_alerts": 3945,
+              "false_alert_reduction_pct": 42.97
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.6786,
+              "ece": 0.00289,
+              "sensitivity": 0.8077,
+              "false_alerts": 4469,
+              "false_alert_reduction_pct": 35.39
+            }
+          }
+        },
+        {
+          "seed": 19,
+          "n_test_rows": 7217,
+          "n_test_patients": 29,
+          "models": {
+            "single-threshold alarm": {
+              "auroc": 0.6204,
+              "ece": 0.31698,
+              "sensitivity": 0.8566,
+              "false_alerts": 5545
+            },
+            "logistic": {
+              "auroc": 0.6341,
+              "ece": 0.01964,
+              "sensitivity": 0.7978,
+              "false_alerts": 4913,
+              "false_alert_reduction_pct": 11.4
+            },
+            "gradient boosting + isotonic": {
+              "auroc": 0.5472,
+              "ece": 0.015,
+              "sensitivity": 0.8419,
+              "false_alerts": 5741,
+              "false_alert_reduction_pct": -3.53
+            }
+          }
+        }
+      ]
+    }
+  }
+}

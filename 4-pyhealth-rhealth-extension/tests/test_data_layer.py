@@ -163,8 +163,10 @@ def test_the_leakage_experiment_runs_end_to_end_on_real_shaped_data(tmp_path):
     assert isinstance(out["inflation"], float)
 
 
-def test_resample_never_moves_a_value_backwards(tmp_path):
-    grid = np.arange(0.0, 5.0, 1.0)
-    out = resample([(3.0, 120.0)], grid, default=None)
-    assert out[3] == 120.0
-    assert set(out[:3]) == {120.0}    # prefix back-fill only, no future leak
+def test_resample_never_moves_a_value_backwards():
+    grid = np.arange(0.0, 8.0, 1.0)
+    out = resample([(3.0, 120.0)], grid, default=85.0)
+    assert out.tolist() == [85.0] * 3 + [120.0] * 5
+    # Nor does it lean toward a later reading across a gap.
+    out = resample([(0.0, 100.0), (7.0, 60.0)], grid, default=85.0)
+    assert out.tolist() == [100.0] * 7 + [60.0]

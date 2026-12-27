@@ -189,7 +189,7 @@ def run() -> dict:
         "data_source": "synthetic subjects with a per-subject offset (src/demo.py)",
         "package": {"name": "icuflow", "version": icuflow.__version__,
                     "exports": len(icuflow.__all__),
-                    "published": False},
+                    "published": True},
         "leakage": leakage_experiment(),
         "calibration": calibration_experiment(),
         "alarms": alarm_experiment(),
@@ -260,7 +260,7 @@ def run_real() -> dict:
             "meaningful; its magnitude, from a cohort this small, is not a "
             "population estimate.",
         "package": {"name": "icuflow", "version": icuflow.__version__,
-                    "exports": len(icuflow.__all__), "published": False},
+                    "exports": len(icuflow.__all__), "published": True},
         "leakage": lk,
         "guards": guard_experiment(),
         "cli": cli_check(),

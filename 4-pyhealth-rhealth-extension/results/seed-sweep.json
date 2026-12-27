@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-12-27T16:43:54+00:00",
+  "is_synthetic": false,
+  "data_source": "PhysioNet MIMIC-IV clinical database demo (open access)",
+  "event": "SpO2 < 90% within 4 h",
+  "n_subjects": 97,
+  "n_rows": 22510,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "note": "The splits reuse the same patients, so the range shows how much the split matters. It is not a confidence interval.",
+  "summary": {
+    "row_split_auroc": {
+      "mean": 0.9113,
+      "min": 0.8659,
+      "max": 0.9495
+    },
+    "subject_split_auroc": {
+      "mean": 0.5214,
+      "min": 0.4267,
+      "max": 0.5869
+    },
+    "splits_where_row_split_scored_higher": 20
+  },
+  "splits": [
+    {
+      "seed": 0,
+      "row_split_auroc": 0.8659,
+      "subject_split_auroc": 0.5292
+    },
+    {
+      "seed": 1,
+      "row_split_auroc": 0.897,
+      "subject_split_auroc": 0.522
+    },
+    {
+      "seed": 2,
+      "row_split_auroc": 0.9097,
+      "subject_split_auroc": 0.5487
+    },
+    {
+      "seed": 3,
+      "row_split_auroc": 0.8708,
+      "subject_split_auroc": 0.4786
+    },
+    {
+      "seed": 4,
+      "row_split_auroc": 0.9095,
+      "subject_split_auroc": 0.5147
+    },
+    {
+      "seed": 5,
+      "row_split_auroc": 0.9,
+      "subject_split_auroc": 0.4412
+    },
+    {
+      "seed": 6,
+      "row_split_auroc": 0.9393,
+      "subject_split_auroc": 0.5419
+    },
+    {
+      "seed": 7,
+      "row_split_auroc": 0.9093,
+      "subject_split_auroc": 0.4267
+    },
+    {
+      "seed": 8,
+      "row_split_auroc": 0.9173,
+      "subject_split_auroc": 0.501
+    },
+    {
+      "seed": 9,
+      "row_split_auroc": 0.9138,
+      "subject_split_auroc": 0.5098
+    },
+    {
+      "seed": 10,
+      "row_split_auroc": 0.9379,
+      "subject_split_auroc": 0.5122
+    },
+    {
+      "seed": 11,
+      "row_split_auroc": 0.9108,
+      "subject_split_auroc": 0.5354
+    },
+    {
+      "seed": 12,
+      "row_split_auroc": 0.9076,
+      "subject_split_auroc": 0.575
+    },
+    {
+      "seed": 13,
+      "row_split_auroc": 0.9204,
+      "subject_split_auroc": 0.5807
+    },
+    {
+      "seed": 14,
+      "row_split_auroc": 0.8916,
+      "subject_split_auroc": 0.5869
+    },
+    {
+      "seed": 15,
+      "row_split_auroc": 0.9495,
+      "subject_split_auroc": 0.5156
+    },
+    {
+      "seed": 16,
+      "row_split_auroc": 0.9239,
+      "subject_split_auroc": 0.546
+    },
+    {
+      "seed": 17,
+      "row_split_auroc": 0.9207,
+      "subject_split_auroc": 0.5315
+    },
+    {
+      "seed": 18,
+      "row_split_auroc": 0.9188,
+      "subject_split_auroc": 0.5741
+    },
+    {
+      "seed": 19,
+      "row_split_auroc": 0.9117,
+      "subject_split_auroc": 0.4563
+    }
+  ]
+}

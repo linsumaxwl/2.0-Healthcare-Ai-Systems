@@ -18,9 +18,10 @@ and calibration error is reported beside discrimination rather than below it.
 
 ## Method
 
-Irregular charting is resampled onto a regular **0.5-hour grid** with a
-carry-forward limit of **2.0 hours**, so no value is propagated
-further than it would be believed clinically and nothing is filled from the future.
+Irregular charting is resampled onto a regular **0.5-hour grid** . Each
+grid point holds the last value charted at or before it; hours before a vital's
+first reading take a fixed population default. No later reading is ever used. In a
+long gap the held value can be old, which is a limit of the data.
 31 features are derived per grid point.
 
 Event definitions, taken from the chart rather than from a label column:
@@ -32,51 +33,68 @@ Event definitions, taken from the chart rather than from a label column:
 
 Four models are scored: the single-threshold alarm as a baseline, logistic
 regression, gradient boosting, and gradient boosting with isotonic
-recalibration. Splits are by patient, never by row.
+recalibration. Splits are by patient
+(`subject_id`), never by row or by ICU stay, because 134 stays come from 97 patients.
 
 ## Evaluation protocol
 
 Every model is placed at the operating point that reaches a sensitivity of
-**80%**, and the false-alert rate is read off there. Expected
+**80%**, and the false-alert rate is read off there. The comparison is repeated
+over 20 patient-level splits (seeds 0 to 19), and the average and range are reported. Expected
 calibration error is computed on the same test rows. The reliability curve is
 kept in the results file so the calibration claim can be checked rather than
 believed.
 
-## What the run found
+## What 20 splits found
 
-### Hypoxemia — 6,568 test rows, event rate 0.050
-
-| Model | AUROC | AUPRC | ECE | Sensitivity | PPV | False alerts / 100 obs |
+| Event | Model | AUROC | ECE | Mean sensitivity | False-alert reduction | Splits with fewer |
 |---|---|---|---|---|---|---|
-| single-threshold alarm | 0.6196 | 0.1434 | **0.2761** | 0.846 | 0.0522 | **77.2** |
-| logistic | 0.6432 | 0.1155 | **0.0301** | 0.800 | 0.0606 | **62.3** |
-| gradient boosting | 0.5663 | 0.0667 | **0.0365** | 0.800 | 0.0538 | **70.7** |
-| gradient boosting + isotonic | 0.5657 | 0.0802 | **0.0311** | 0.818 | 0.0539 | **72.2** |
+| hypotension | single-threshold alarm | 0.724 (0.688 to 0.750) | 0.459 (0.421 to 0.521) | 0.810 | baseline |  |
+| hypotension | logistic | 0.775 (0.728 to 0.802) | 0.033 (0.016 to 0.067) | 0.800 | 23.5 (14.7 to 34.2) % | 20 of 20 |
+| hypotension | gradient boosting + isotonic | 0.761 (0.716 to 0.790) | 0.047 (0.022 to 0.072) | 0.801 | 17.7 (−0.6 to 29.5) % | 19 of 20 |
+| hypoxemia | single-threshold alarm | 0.628 (0.556 to 0.716) | 0.312 (0.268 to 0.364) | 0.884 | baseline |  |
+| hypoxemia | logistic | 0.649 (0.556 to 0.740) | 0.010 (0.003 to 0.025) | 0.798 | 18.3 (−33.6 to 44.1) % | 18 of 20 |
+| hypoxemia | gradient boosting + isotonic | 0.567 (0.437 to 0.679) | 0.007 (0.001 to 0.018) | 0.826 | −1.3 (−55.4 to 35.4) % | 11 of 20 |
 
-### Hypotension — 5,303 test rows, event rate 0.310
+Mean, with the lowest and highest split in brackets. The splits reuse the same
+patients, so the range is not a confidence interval.
 
-| Model | AUROC | AUPRC | ECE | Sensitivity | PPV | False alerts / 100 obs |
-|---|---|---|---|---|---|---|
-| single-threshold alarm | 0.7481 | 0.5727 | **0.4158** | 0.816 | 0.4431 | **31.8** |
-| logistic | 0.7915 | 0.5911 | **0.0446** | 0.800 | 0.5190 | **22.9** |
-| gradient boosting | 0.7814 | 0.5769 | **0.0363** | 0.800 | 0.4968 | **25.1** |
-| gradient boosting + isotonic | 0.7830 | 0.5729 | **0.0609** | 0.800 | 0.4916 | **25.6** |
+**What holds up.** On hypotension, over 20 patient-level splits, gradient boosting
+with isotonic calibration raised **17.7% fewer false alerts** than the single-threshold
+alarm on average (range −0.6% to 29.5%; fewer in 19 of 20), with a mean AUROC of
+**0.761** and a mean calibration error of **0.047** against **0.459** for the alarm.
+Plain logistic regression did better: **23.5%** fewer, in 20 of 20.
 
-Two things are worth stating plainly.
+**What does not.** On hypoxemia, gradient boosting showed no average reduction
+(−1.3%), and the alarm's coarse steps put it at a higher sensitivity than
+the models (0.88 against 0.80 to 0.83), so that comparison is not a matched one.
 
-**The deployed-style alarm is the worst-calibrated thing on the page** — ECE
-0.276 and 0.416,
-roughly an order of magnitude worse than logistic regression. Its risk scores
-cannot be read as probabilities, which is precisely why a ward ends up tuning
-the threshold by feel.
+**The alarm is the worst-calibrated system in the comparison.** Its score is a
+scaled vital sign, not a probability, and cannot be read as one.
 
-**Gradient boosting loses to logistic regression here**, on both events and on
-both AUROC and calibration. On a cohort this size that is what the data says,
-and inventing a reason to prefer the more complex model would be the error.
+## One split in detail (seed 3)
+
+### Hypoxemia — 7,152 test rows, event rate 0.024
+
+| Model | AUROC | AUPRC | ECE | Sensitivity | PPV | False alerts | Per 100 obs |
+|---|---|---|---|---|---|---|---|
+| single-threshold alarm | 0.5776 | 0.0912 | 0.3430 | 1.000 | 0.0238 | 6,982 | 97.6 |
+| logistic | 0.6455 | 0.0992 | 0.0056 | 0.800 | 0.0252 | 5,264 | 73.6 |
+| gradient boosting | 0.5426 | 0.0393 | 0.0056 | 0.800 | 0.0225 | 5,899 | 82.5 |
+| gradient boosting + isotonic | 0.5498 | 0.0439 | 0.0043 | 0.812 | 0.0239 | 5,645 | 78.9 |
+
+### Hypotension — 6,069 test rows, event rate 0.255
+
+| Model | AUROC | AUPRC | ECE | Sensitivity | PPV | False alerts | Per 100 obs |
+|---|---|---|---|---|---|---|---|
+| single-threshold alarm | 0.7229 | 0.4523 | 0.4506 | 0.806 | 0.3515 | 2,303 | 37.9 |
+| logistic | 0.7727 | 0.5121 | 0.0339 | 0.800 | 0.4281 | 1,654 | 27.3 |
+| gradient boosting | 0.7630 | 0.5091 | 0.0314 | 0.800 | 0.4075 | 1,800 | 29.7 |
+| gradient boosting + isotonic | 0.7660 | 0.5127 | 0.0331 | 0.800 | 0.4191 | 1,717 | 28.3 |
 
 ## Limitations
 
-- **about 100 ICU stays. Enough to show the pipeline parses real charting, resamples irregular observations onto a regular grid without looking forward, and produces calibrated risk. Not enough to estimate discrimination for clinical use.**
+- **97 patients. Enough to show the pipeline parses real charting, resamples irregular observations onto a regular grid without looking forward, and produces calibrated risk. Not enough to estimate discrimination for clinical use.**
 - **Demonstration, not a study.** `cohort_is_a_demonstration_not_a_study` is
   `true` in the results file.
 - **Two events only**, chosen for contrasting physiological signatures.
@@ -86,7 +104,8 @@ and inventing a reason to prefer the more complex model would be the error.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 32 tests
+python -m pytest tests/ -q     # 36 tests
 python -m data.fetch           # needs the sources in docs/DATA.md
+python -m src.seed_sweep       # 20 splits -> results/seed-sweep.json
 python -m src.demo --real      # the measured run -> results/latest-real.json
 ```

@@ -16,7 +16,7 @@ import pathlib
 
 import numpy as np
 
-from .mimicvitals import (CARRY_FORWARD_H, EVENT_DEFINITIONS, ITEMS, PLAUSIBLE,
+from .mimicvitals import (EVENT_DEFINITIONS, GAP_RULE, ITEMS, PLAUSIBLE,
                           PROJECT, STEP_H, events_from_vitals, resample,
                           stay_series)
 
@@ -29,13 +29,14 @@ def load_cohort(root=ROOT, min_hours: float = 12.0, max_stays: int = 0):
 
     stays, prov = stay_series(root, min_hours=min_hours, max_stays=max_stays)
     patients = [
-        Patient(pid=s["stay_id"], times=s["times"], age=s["age"],
+        Patient(pid=s["stay_id"], subject=s["subject_id"], times=s["times"], age=s["age"],
                 baseline_map=float(np.median(s["vitals"]["map_mmhg"])),
                 vitals=s["vitals"], events=events_from_vitals(s["vitals"]))
         for s in stays
     ]
     prov = dict(prov)
-    prov["n_patients_built"] = prov.pop("n_stays_built")
+    prov["n_patients_built"] = len({p.group for p in patients})
+    prov["grouping_key"] = "subject_id (the person), not stay_id"
     prov["event_definitions"] = EVENT_DEFINITIONS
     return patients, prov
 

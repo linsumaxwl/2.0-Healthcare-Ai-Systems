@@ -116,7 +116,7 @@ svg.chart{display:block;width:100%;height:auto}
   <div class="eyebrow">2.0-Healthcare-Ai-Systems &middot; Healthcare Safety</div>
   <h1>icuflow</h1>
   <p class="lede">An installable package for the three parts of a clinical prediction pipeline that are easiest to get wrong: subject-grouped splits, calibration, and alarm comparison at matched sensitivity.</p>
-  <div class="tags"><span class="tag real">real MIMIC-IV demo</span><span class="tag ">subject-grouped splits</span><span class="tag ">installable package</span><span class="tag warn">not published</span></div>
+  <div class="tags"><span class="tag real">real MIMIC-IV demo</span><span class="tag ">subject-grouped splits</span><span class="tag ">on PyPI</span></div>
 </header>
 <div class="banner">
   <span class="bi">Data</span>
@@ -126,10 +126,10 @@ svg.chart{display:block;width:100%;height:auto}
 <section>
   <h2>This run</h2>
   <div class="stack-lg">
-    <div class="metrics"><div class="metric"><span class="mk">Row split</span><span class="mv">0.9058</span><span class="mn">AUROC, the leaky split</span></div><div class="metric"><span class="mk">Subject split</span><span class="mv">0.4989</span><span class="mn">AUROC, the correct split</span></div><div class="metric"><span class="mk">Inflation</span><span class="mv">+81.6%</span><span class="mn">+0.4070 AUROC, invented by the split</span></div><div class="metric"><span class="mk">Public API</span><span class="mv">14</span><span class="mn">exports in icuflow 0.1.0</span></div></div>
+    <div class="metrics"><div class="metric"><span class="mk">Row split</span><span class="mv">0.8659</span><span class="mn">AUROC, the leaky split</span></div><div class="metric"><span class="mk">Subject split</span><span class="mv">0.5292</span><span class="mn">AUROC, the correct split</span></div><div class="metric"><span class="mk">Inflation</span><span class="mv">+63.6%</span><span class="mn">+0.3367 AUROC, invented by the split</span></div><div class="metric"><span class="mk">Public API</span><span class="mv">14</span><span class="mn">exports in icuflow 0.1.1</span></div></div>
     <p class="mono" style="color:var(--muted);font-size:12.5px">
-      generated 2026-09-06T23:57:16+00:00 &middot;
-      icuflow 0.1.0 &middot;
+      generated 2026-12-27T16:45:14+00:00 &middot;
+      icuflow 0.1.1 &middot;
       97 subjects over 134 stays
     </p>
   </div>
@@ -138,11 +138,12 @@ svg.chart{display:block;width:100%;height:auto}
 <section>
   <h2>The same model and features, evaluated two ways</h2>
   <div class="stack-lg">
-    <figure><svg class="chart" viewBox="0 0 680 114" role="img" aria-label="Bar chart of results"><text x="180" y="26.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">by row (leaky)</text><rect x="190" y="9" width="422.0" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="621.0" y="26.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.9058</text><text x="180" y="61.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">by subject (correct)</text><rect x="190" y="44" width="232.4" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="431.4" y="61.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.4989</text><text x="180" y="96.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">chance</text><rect x="190" y="79" width="232.9" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="431.9" y="96.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.5000</text></svg></figure>
-    <div class="tw"><table><thead><tr><th>Split strategy</th><th>Test AUROC</th><th>What it means</th></tr></thead><tbody><tr><td>By row — the leaky split</td><td class="n">0.9058</td><td>the same person appears on both sides</td></tr><tr><td>By subject_id — the correct split</td><td class="n">0.4989</td><td>every test subject is unseen</td></tr><tr><td>Difference</td><td class="n">+0.4070</td><td>81.6% of the honest score</td></tr></tbody></table></div>
-    <p>The subject-split score sits at chance. On a cohort this small the model has
-    learned nothing that generalises to a new person, and the row-split figure was
-    entirely leakage. Both halves are reported together: the direction is a real
+    <figure><svg class="chart" viewBox="0 0 680 114" role="img" aria-label="Bar chart of results"><text x="180" y="26.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">by row (leaky)</text><rect x="190" y="9" width="422.0" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="621.0" y="26.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.8659</text><text x="180" y="61.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">by subject (correct)</text><rect x="190" y="44" width="257.9" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="456.9" y="61.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.5292</text><text x="180" y="96.68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".72">chance</text><rect x="190" y="79" width="243.7" height="26" rx="3" fill="var(--accent)" opacity=".85"/><text x="442.7" y="96.68" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".62">0.5000</text></svg></figure>
+    <div class="tw"><table><thead><tr><th>Split strategy</th><th>Test AUROC</th><th>What it means</th></tr></thead><tbody><tr><td>By row — the leaky split</td><td class="n">0.8659</td><td>the same person appears on both sides</td></tr><tr><td>By subject_id — the correct split</td><td class="n">0.5292</td><td>every test subject is unseen</td></tr><tr><td>Difference</td><td class="n">+0.3367</td><td>63.6% of the honest score</td></tr></tbody></table></div>
+    <p><strong>Over 20 random splits</strong> the row split averages 0.911 (0.866 to 0.950) and the subject split 0.521 (0.427 to 0.587). The row split scored higher in 20 of 20. Quote these rather than the single split above.</p>
+    <p>The subject-split score sits close to chance. On a cohort this small the model has
+    learned little or nothing that generalises to a new person, and most of the row-split
+    figure is leakage. Both halves are reported together: the direction is a real
     methodological finding, the magnitude depends on cohort size and readmission
     structure and must not be quoted as a general rate.</p>
   </div>
@@ -151,8 +152,8 @@ svg.chart{display:block;width:100%;height:auto}
 <section>
   <h2>Why this cohort leaks at all</h2>
   <div class="stack-lg">
-    <div class="tw"><table><thead><tr><th></th><th>Value</th></tr></thead><tbody><tr><td>Distinct people (subject_id)</td><td class="n">97</td></tr><tr><td>ICU stays (stay_id)</td><td class="n">134</td></tr><tr><td>Readmissions — people with more than one stay</td><td class="n">37</td></tr><tr><td>Rows on the resampled grid</td><td class="n">22,512</td></tr><tr><td>Positive rate</td><td class="n">2.838%</td></tr><tr><td>Event</td><td class="n">SpO2 &lt; 90% within 4 h</td></tr><tr><td>Grouping key</td><td class="n">subject_id (the person), not stay_id</td></tr></tbody></table></div>
-    <p>37 readmissions across 97 people is what makes
+    <div class="tw"><table><thead><tr><th></th><th>Value</th></tr></thead><tbody><tr><td>Distinct people (subject_id)</td><td class="n">97</td></tr><tr><td>ICU stays (stay_id)</td><td class="n">134</td></tr><tr><td>Repeat stays — stays beyond each person&#x27;s first</td><td class="n">37</td></tr><tr><td>Rows on the resampled grid</td><td class="n">22,510</td></tr><tr><td>Positive rate</td><td class="n">2.839%</td></tr><tr><td>Event</td><td class="n">SpO2 &lt; 90% within 4 h</td></tr><tr><td>Grouping key</td><td class="n">subject_id (the person), not stay_id</td></tr></tbody></table></div>
+    <p>37 repeat stays among 97 people are what make
     a stay-level split almost as leaky as a row-level one. Grouping by stay feels careful
     and is not enough; only grouping by the person is.</p>
   </div>
@@ -164,8 +165,7 @@ svg.chart{display:block;width:100%;height:auto}
     <div class="tw"><table><thead><tr><th>Guard</th><th>Fired correctly</th><th>What it refuses</th></tr></thead><tbody><tr><td>Subject appearing in both splits</td><td>yes</td><td>a split whose train and test sides share a subject_id</td></tr><tr><td>Row with an event already active</td><td>yes</td><td>predicting an event that is already under way</td></tr><tr><td>Row without full follow-up</td><td>yes</td><td>a label that could not have been observed</td></tr></tbody></table></div>
     <p>These are assertions a pipeline can call, not conventions someone has to remember.
     <code>icuflow check-split</code> exits non-zero rather than scoring a leaky
-    split. The package is installable from this repository and is
-    <strong>not published</strong>, so it has no downloads and no users.</p>
+    split. The package is on PyPI; no download or user count is claimed.</p>
   </div>
 </section>
 

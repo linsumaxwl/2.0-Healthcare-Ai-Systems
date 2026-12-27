@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 
 from . import sitekit as sk
@@ -17,9 +18,8 @@ META = {
                "pipeline that are easiest to get wrong: subject-grouped splits, "
                "calibration, and alarm comparison at matched sensitivity.",
     "tags": [("pip-installable", ""), ("PyHealth-compatible shape", ""),
-             ("CLI", ""), ("not yet published", "warn")],
-    "banner": "The package is real and installable from this repository, but it is "
-              "NOT published to PyPI, so it has no download statistics and no users. "
+             ("CLI", ""), ("on PyPI", "")],
+    "banner": "The package is on PyPI. No download or user count is claimed. "
               "The experiments below run on synthetic subjects designed to exhibit the "
               "specific failure each module prevents.",
 }
@@ -186,9 +186,8 @@ icuflow score predictions.csv --label-col y --score-col p --baseline-col news2</
   <h2>What this does not establish</h2>
   <div class="stack">
     <ul class="tight">
-      <li><strong>Not published.</strong> The package is installable from this
-      repository and is not on PyPI. It has no downloads, no registry statistics
-      and no users, and nothing here should be described as adopted.</li>
+      <li><strong>Adoption.</strong> The package is on PyPI, but no download or user
+      count is claimed, and nothing here should be described as adopted.</li>
       <li>Compatibility with PyHealth and RHealth is at the level of data shapes:
       plain arrays in, plain arrays out. It has not been tested against either
       framework's task API.</li>
@@ -212,7 +211,7 @@ icuflow score predictions.csv --label-col y --score-col p --baseline-col news2</
 REAL_META = dict(META)
 REAL_META.update({
     "tags": [("real MIMIC-IV demo", "real"), ("subject-grouped splits", ""),
-             ("installable package", ""), ("not published", "warn")],
+             ("on PyPI", "")],
     "banner": "Run on the PhysioNet MIMIC-IV clinical database demo, retrieved with "
               "per-file hashes recorded in data/MANIFEST.json. MIMIC-IV records one "
               "person across several ICU stays, which is what makes a row-level or "
@@ -222,6 +221,20 @@ REAL_META.update({
                 "direction of the leakage effect is meaningful, its magnitude is not a "
                 "population estimate.",
 })
+
+
+def _sweep_note() -> str:
+    path = ROOT / "results" / "seed-sweep.json"
+    if not path.exists():
+        return ""
+    d = json.loads(path.read_text(encoding="utf8"))
+    s, n = d["summary"], len(d["seeds"])
+    r, q = s["row_split_auroc"], s["subject_split_auroc"]
+    return (f"<p><strong>Over {n} random splits</strong> the row split averages "
+            f"{r['mean']:.3f} ({r['min']:.3f} to {r['max']:.3f}) and the subject split "
+            f"{q['mean']:.3f} ({q['min']:.3f} to {q['max']:.3f}). The row split scored "
+            f"higher in {s['splits_where_row_split_scored_higher']} of {n}. Quote these "
+            f"rather than the single split above.</p>")
 
 
 def build_site_real(results: dict) -> pathlib.Path:
@@ -257,7 +270,7 @@ def build_site_real(results: dict) -> pathlib.Path:
         ["", "Value"],
         [["Distinct people (subject_id)", f"{lk['n_subjects']:,}"],
          ["ICU stays (stay_id)", f"{lk['n_stays']:,}"],
-         ["Readmissions — people with more than one stay", f"{lk['n_readmissions']:,}"],
+         ["Repeat stays — stays beyond each person's first", f"{lk['n_readmissions']:,}"],
          ["Rows on the resampled grid", f"{lk['n_rows']:,}"],
          ["Positive rate", f"{lk['positive_rate'] * 100:.3f}%"],
          ["Event", f"{prov.get('event_definition', '')} within "
@@ -294,9 +307,10 @@ def build_site_real(results: dict) -> pathlib.Path:
   <div class="stack-lg">
     {split_chart}
     {split_tbl}
-    <p>The subject-split score sits at chance. On a cohort this small the model has
-    learned nothing that generalises to a new person, and the row-split figure was
-    entirely leakage. Both halves are reported together: the direction is a real
+    {_sweep_note()}
+    <p>The subject-split score sits close to chance. On a cohort this small the model has
+    learned little or nothing that generalises to a new person, and most of the row-split
+    figure is leakage. Both halves are reported together: the direction is a real
     methodological finding, the magnitude depends on cohort size and readmission
     structure and must not be quoted as a general rate.</p>
   </div>
@@ -306,7 +320,7 @@ def build_site_real(results: dict) -> pathlib.Path:
   <h2>Why this cohort leaks at all</h2>
   <div class="stack-lg">
     {cohort_tbl}
-    <p>{lk['n_readmissions']} readmissions across {lk['n_subjects']} people is what makes
+    <p>{lk['n_readmissions']} repeat stays among {lk['n_subjects']} people are what make
     a stay-level split almost as leaky as a row-level one. Grouping by stay feels careful
     and is not enough; only grouping by the person is.</p>
   </div>
@@ -318,8 +332,7 @@ def build_site_real(results: dict) -> pathlib.Path:
     {guard_tbl}
     <p>These are assertions a pipeline can call, not conventions someone has to remember.
     <code>{pkg['name']} check-split</code> exits non-zero rather than scoring a leaky
-    split. The package is installable from this repository and is
-    {"published" if pkg.get("published") else "<strong>not published</strong>, so it has no downloads and no users"}.</p>
+    split. The package is on PyPI; no download or user count is claimed.</p>
   </div>
 </section>
 

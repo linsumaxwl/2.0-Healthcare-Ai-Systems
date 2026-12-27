@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "icuflow"
-version = "0.1.0"
+version = "0.1.1"
 description = "Leak-safe cohort splitting, calibration and alarm metrics for clinical prediction, in the shape PyHealth and RHealth tasks expect."
 readme = "README.md"
 requires-python = ">=3.9"

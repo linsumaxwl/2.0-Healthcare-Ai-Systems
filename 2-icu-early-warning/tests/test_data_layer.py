@@ -18,7 +18,7 @@ import pytest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from data import datakit
-from data.load import CARRY_FORWARD_H, ITEMS, PLAUSIBLE, _resample, load_cohort
+from data.load import ITEMS, PLAUSIBLE, _resample, load_cohort
 from data.physionet import parse_ts, read_csv, to_float
 
 PROJECT = "mimic-iv-demo"
@@ -48,39 +48,36 @@ def test_parse_ts_accepts_the_formats_mimic_uses():
 
 # --- resampling: the part that could leak the future ----------------------
 
-def test_resample_carries_forward_and_never_backwards():
-    """The property that keeps the task honest.
-
-    An observation at t=3 must not appear at t=1. If it did, the model would be
-    reading a measurement that had not been taken yet.
-    """
+def test_resample_never_uses_a_later_value():
+    """An observation at t=3 must not affect t=0, 1 or 2."""
     grid = np.arange(0.0, 5.0, 1.0)
-    out = _resample([(3.0, 120.0)], grid, default=None)
-    assert out is not None
-    # Before the first observation there is nothing to carry, so the prefix is
-    # back-filled -- bounded to the pre-observation prefix, where no
-    # alternative exists -- and from t=3 the observed value holds.
-    assert out[3] == 120.0 and out[4] == 120.0
-    assert set(out[:3]) == {120.0}, "prefix back-fill is the only backwards step"
+    out = _resample([(3.0, 120.0)], grid, default=85.0)
+    assert out.tolist() == [85.0, 85.0, 85.0, 120.0, 120.0]
 
 
-def test_resample_stops_carrying_after_the_limit():
-    """A four-hour-old blood pressure is not a current blood pressure."""
+def test_resample_holds_the_last_value_across_a_gap():
+    """Interpolating would pull 100 toward the 60 that nobody has charted yet."""
     grid = np.arange(0.0, 8.0, 1.0)
-    out = _resample([(0.0, 100.0), (7.0, 60.0)], grid, default=None)
-    # Between the two observations the gap exceeds CARRY_FORWARD_H, so the
-    # stale value must not simply persist across the whole gap.
-    assert CARRY_FORWARD_H == 2.0
-    assert out[0] == 100.0
-    assert out[7] == 60.0
-    # The middle is filled by interpolation between real observations only
-    # after the carry-forward window lapses, and must move toward the later
-    # value rather than holding the stale one.
-    assert out[5] != 100.0
+    out = _resample([(0.0, 100.0), (7.0, 60.0)], grid, default=85.0)
+    assert out.tolist() == [100.0] * 7 + [60.0]
+
+
+def test_resample_past_is_unchanged_when_the_future_changes():
+    """The general property: edit any later reading, the earlier grid is equal."""
+    grid = np.arange(0.0, 24.0, 0.5)
+    rng = np.random.default_rng(0)
+    for _ in range(50):
+        ts = np.sort(rng.uniform(0, 24, 8))
+        a = [(float(t), float(v)) for t, v in zip(ts, rng.normal(80, 10, 8))]
+        cut = a[4][0]
+        b = a[:4] + [(t, v + 30.0) for t, v in a[4:]]
+        before = grid < cut
+        x, y = _resample(a, grid, default=85.0), _resample(b, grid, default=85.0)
+        assert np.array_equal(x[before], y[before])
 
 
 def test_resample_returns_none_when_there_is_nothing_to_resample():
-    assert _resample([], np.arange(0.0, 5.0, 1.0), default=None) is None
+    assert _resample([], np.arange(0.0, 5.0, 1.0), default=85.0) is None
 
 
 # --- building a cohort -----------------------------------------------------
@@ -211,3 +208,25 @@ def test_stays_that_are_too_short_are_skipped_not_padded(tmp_path):
     _seed(tmp_path, n_stays=3, hours=4)
     with pytest.raises(datakit.FetchError, match="no ICU stay"):
         load_cohort(root=tmp_path, min_hours=12.0)
+
+
+def test_readmitted_patient_is_never_on_both_sides_of_the_split(tmp_path):
+    """One person with several ICU stays is one group, not several."""
+    f = _seed(tmp_path, n_stays=8)
+    # Re-label the 8 stays as 4 people with two stays each.
+    stays = [{"stay_id": 100 + i, "subject_id": 200 + i // 2} for i in range(8)]
+    raw = _gz(stays, ["stay_id", "subject_id"])
+    (f.raw / f"{PROJECT}/icu/icustays.csv.gz").write_bytes(raw)
+
+    from src.cohort import cohort_stats
+    from src.dataset import build, split_by_patient
+    patients, prov = load_cohort(root=tmp_path)
+    _, _, groups, _ = build(patients, event="hypoxemia", horizon_h=4.0)
+    assert len(set(groups)) == 4
+    for seed in range(10):
+        tr, te = split_by_patient(groups, test_frac=0.3, seed=seed)
+        assert not (set(groups[tr]) & set(groups[te]))
+
+    stats = cohort_stats(patients)
+    assert (stats["n_stays"], stats["n_patients"]) == (8, 4)
+    assert (prov["n_stays_built"], prov["n_patients_built"]) == (8, 4)

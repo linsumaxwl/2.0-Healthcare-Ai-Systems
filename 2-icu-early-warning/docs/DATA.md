@@ -5,6 +5,7 @@
 | Source | PhysioNet mimic-iv-demo (open access) |
 | Stays in file | 140 |
 | Stays built | 134 |
+| Patients | 97 |
 | Skipped — too short | 6 |
 | Skipped — no vitals | 0 |
 | Observations | 24,304 |
@@ -12,9 +13,9 @@
 | Mean age | 61.9 |
 | Features | 31 |
 | Grid step | 0.5 h |
-| Carry-forward limit | 2.0 h |
+| Gap rule | last charted value held; no later value used |
 | Licence | PhysioNet open-access demo — no credentialing required |
-| Run recorded | 2026-09-06T23:55:09+00:00 |
+| Run recorded | 2026-12-27T16:45:19+00:00 |
 
 ## The files
 
@@ -33,8 +34,8 @@ Retrieved 2026-09-06T23:54:24+00:00. These rows are the
 
 | Event | Events | Rate | Patients affected |
 |---|---|---|---|
-| Hypoxemia | 212 | 0.00872 | 45 |
-| Hypotension | 3,964 | 0.16310 | 102 |
+| Hypoxemia | 212 | 0.00872 | 40 |
+| Hypotension | 3,946 | 0.16236 | 79 |
 
 The two events differ in prevalence by a factor of roughly nineteen, which is
 why they are reported separately rather than pooled: a single figure across
@@ -60,7 +61,8 @@ results file says so in its own text.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 32 tests
+python -m pytest tests/ -q     # 36 tests
 python -m data.fetch           # needs the sources in docs/DATA.md
+python -m src.seed_sweep       # 20 splits -> results/seed-sweep.json
 python -m src.demo --real      # the measured run -> results/latest-real.json
 ```

@@ -36,6 +36,12 @@ class Patient:
     events: dict                 # event -> boolean array (onset at index)
     age: float = 65.0
     baseline_map: float = 85.0
+    subject: str | None = None   # the person; one person can have several stays
+
+    @property
+    def group(self):
+        """What a train/test split must keep on one side: the person."""
+        return self.pid if self.subject is None else self.subject
 
     def n_steps(self) -> int:
         return len(self.times)
@@ -123,7 +129,8 @@ def make_cohort(n_patients: int = 400, hours: float = 48.0,
 def cohort_stats(patients: list) -> dict:
     n_steps = sum(p.n_steps() for p in patients)
     out = {
-        "n_patients": len(patients),
+        "n_patients": len({p.group for p in patients}),
+        "n_stays": len(patients),
         "n_observations": n_steps,
         "patient_hours": round(sum(p.times[-1] + 0.5 for p in patients), 1),
         "mean_age": round(float(np.mean([p.age for p in patients])), 1),
@@ -132,5 +139,6 @@ def cohort_stats(patients: list) -> dict:
         n = sum(int(p.events[e].sum()) for p in patients)
         out[f"{e}_events"] = n
         out[f"{e}_rate"] = round(n / n_steps, 5)
-        out[f"{e}_patients_affected"] = sum(1 for p in patients if p.events[e].any())
+        out[f"{e}_patients_affected"] = len(
+            {p.group for p in patients if p.events[e].any()})
     return out

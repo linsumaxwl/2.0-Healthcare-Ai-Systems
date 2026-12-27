@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 
 from . import sitekit as sk
@@ -122,6 +123,10 @@ def _event_section(ev: str, d: dict) -> str:
 
 
 def build_site(results: dict) -> pathlib.Path:
+    # Dispatch on the flag the results file carries, so a real run can never be
+    # described as synthetic or the other way round.
+    if not results.get("is_synthetic", True):
+        return build_site_real(results)
     c = results["cohort"]
     metrics = sk.metric_grid([
         ("Patients", f"{c['n_patients']:,}", f"{c['patient_hours']:,.0f} patient-hours"),
@@ -190,3 +195,141 @@ python -m src.demo</pre>
 </section>
 """
     return sk.build(ROOT, META, body, results)
+
+
+# --------------------------------------------------------------------------
+# Real-data page: the MIMIC-IV demo cohort.
+# --------------------------------------------------------------------------
+
+REAL_META = dict(META)
+REAL_META.update({
+    "tags": [("real MIMIC-IV demo", "real"), ("4-hour horizon", ""),
+             ("patient-level split", ""), ("isotonic calibration", "")],
+    "banner": "Run on the PhysioNet MIMIC-IV clinical database demo (open access), "
+              "with per-file hashes in results.json. About a hundred patients: enough "
+              "to test the pipeline on real charting, not enough to support a "
+              "clinical claim.",
+    "datanote": "Built from results/latest-real.json and results/seed-sweep.json, "
+                "both computed on the PhysioNet MIMIC-IV open-access demo.",
+})
+
+
+def _real_event_section(ev: str, d: dict) -> str:
+    title = f"<h2>{ev.capitalize()} — one split</h2>"
+    if "unavailable" in d:
+        return f"<section>{title}<p>Not evaluated: {sk.esc(d['reason'])}.</p></section>"
+    tbl = sk.table(
+        ["Model", "AUROC", "ECE", "Sensitivity", "False alerts", "Per 100 obs"],
+        [[name, f"{m['auroc']:.3f}", f"{m['ece']:.4f}",
+          f"{m['alarm_at_target_sens']['sensitivity']:.3f}",
+          f"{m['alarm_at_target_sens']['false_alerts']:,}",
+          f"{m['alarm_at_target_sens']['false_alerts_per_100_obs']:.1f}"]
+         for name, m in d["models"].items()],
+        numeric_cols=(1, 2, 3, 4, 5))
+    return f"""
+<section>
+  {title}
+  <div class="stack-lg">
+    <p class="mono" style="color:var(--muted);font-size:12.5px">
+      train {d['n_train_patients']} patients / {d['n_train_rows']:,} rows &middot;
+      test {d['n_test_patients']} patients / {d['n_test_rows']:,} rows &middot;
+      test event rate {d['test_event_rate']:.2%}
+    </p>
+    {tbl}
+  </div>
+</section>
+"""
+
+
+def _sweep_section(sweep: dict) -> str:
+    def rng(s, f):
+        return f"{f(s['mean'])} ({f(s['min'])} to {f(s['max'])})"
+
+    rows = []
+    for ev, d in sweep["events"].items():
+        for name, s in d["summary"].items():
+            red = s.get("false_alert_reduction_pct")
+            rows.append([ev, name, rng(s["auroc"], "{:.3f}".format),
+                         rng(s["ece"], "{:.3f}".format),
+                         f"{s['sensitivity']['mean']:.3f}",
+                         rng(red, "{:.1f}%".format) if red else "baseline"])
+    tbl = sk.table(["Event", "Model", "AUROC", "ECE", "Mean sensitivity",
+                    "False-alert reduction"], rows, numeric_cols=(2, 3, 4, 5))
+    n = len(sweep["seeds"])
+    return f"""
+<section>
+  <h2>The result to quote: {n} patient-level splits</h2>
+  <div class="stack-lg">
+    {tbl}
+    <p>Mean, with the lowest and highest split in brackets. With 29 test patients, which
+    patients land in the test set moves every figure, so one split should not be quoted
+    alone. The splits reuse the same patients: the range is not a confidence interval.</p>
+    <p>Each system is set to the first threshold that reaches 80% sensitivity. The alarm
+    moves in coarse steps and can overshoot. On hypotension the overshoot is small. On
+    hypoxemia it is large, so the hypoxemia comparison is not a matched one, and gradient
+    boosting shows no average reduction there.</p>
+  </div>
+</section>
+"""
+
+
+def build_site_real(results: dict) -> pathlib.Path:
+    c = results["cohort"]
+    metrics = sk.metric_grid([
+        ("Patients", f"{c['n_patients']:,}", f"{c['n_stays']:,} ICU stays"),
+        ("Observations", f"{c['n_observations']:,}", f"{c['patient_hours']:,.0f} patient-hours"),
+        ("Hypoxemia", f"{c['hypoxemia_events']:,}", f"{c['hypoxemia_rate']:.2%} of observations"),
+        ("Hypotension", f"{c['hypotension_events']:,}", f"{c['hypotension_rate']:.2%} of observations"),
+    ])
+    path = ROOT / "results" / "seed-sweep.json"
+    sweep = _sweep_section(json.loads(path.read_text(encoding="utf8"))) if path.exists() else ""
+    body = f"""
+<section>
+  <h2>The question the label encodes</h2>
+  <div class="stack">
+    <p>The label is <strong>will this patient deteriorate in the next four hours</strong>.
+    Rows where the event has already started are dropped, because predicting an event in
+    progress is not early warning.</p>
+    <p>Splitting is by patient (<code>subject_id</code>). Splitting by row, or by ICU stay,
+    would put readmitted patients on both sides. Gaps in charting are filled only with the
+    last value already charted, never with a later one.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Cohort</h2>
+  <div class="stack-lg">
+    {metrics}
+    <p class="mono" style="color:var(--muted);font-size:12.5px">
+      generated {sk.esc(results['generated_at'])} &middot;
+      {results['n_features']} features &middot; mean age {c['mean_age']}
+    </p>
+  </div>
+</section>
+{sweep}
+{"".join(_real_event_section(ev, d) for ev, d in results["events"].items())}
+<section>
+  <h2>Reproduce it</h2>
+  <div class="stack">
+    <pre>pip install -r requirements.txt
+python -m pytest tests/ -q
+python -m data.fetch
+python -m src.seed_sweep
+python -m src.demo --real</pre>
+  </div>
+</section>
+
+<section>
+  <h2>What this does not establish</h2>
+  <div class="stack">
+    <ul class="tight">
+      <li>Performance in a hospital. This is a demonstration cohort from one institution,
+      with no external validation and no prospective evaluation.</li>
+      <li>A clinical benefit. Fewer false alerts at a given sensitivity is a property of
+      the model on this cohort, not evidence of an outcome.</li>
+      <li>That boosting helps: logistic regression does as well or better on average.</li>
+    </ul>
+  </div>
+</section>
+"""
+    return sk.build(ROOT, REAL_META, body, results)

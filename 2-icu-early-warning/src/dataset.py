@@ -83,7 +83,7 @@ def build(patients: list, event: str = "hypotension",
         fut = np.array([ev[i + 1:i + 1 + horizon_steps].any() for i in idx])
         Xs.append(M[idx])
         ys.append(fut.astype(int))
-        gs.append(np.full(len(idx), p.pid))
+        gs.append(np.full(len(idx), p.group))
         ts.append(p.times[idx])
     return (np.concatenate(Xs), np.concatenate(ys),
             np.concatenate(gs), np.concatenate(ts))
@@ -91,7 +91,11 @@ def build(patients: list, event: str = "hypotension",
 
 def split_by_patient(groups: np.ndarray, test_frac: float = 0.3,
                      seed: int = 3):
-    """Grouped split. Never split rows -- see the module docstring."""
+    """Split so that no group is on both sides.
+
+    `groups` must identify the person, not the ICU stay: a readmitted patient has
+    several stays, and splitting on the stay puts that patient on both sides.
+    """
     uniq = np.unique(groups)
     rng = np.random.default_rng(seed)
     rng.shuffle(uniq)
